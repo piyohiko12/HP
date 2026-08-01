@@ -31,11 +31,11 @@ const steps = [
   <section class="section">
     <div class="wrap">
       <SectionHeading title="3年間のステップ" lead="学科や年度によって科目・専攻の運用は異なります。ここでは公式の教育内容をもとに、成長の流れを整理しています。" />
-      <ol class="timeline">
+      <ol class="timeline" data-reveal-stagger>
         {steps.map((step) => (
           <li class="timeline__item">
             <p class="eyebrow">{step.year}</p>
-            <h2>{step.title}</h2>
+            <h3>{step.title}</h3>
             <p>{step.text}</p>
           </li>
         ))}
@@ -47,18 +47,18 @@ const steps = [
   <section class="section section--alt">
     <div class="wrap">
       <SectionHeading eyebrow="From field to market" title="生産・加工・販売を、ひとつの流れで" />
-      <div class="content-grid">
-        <article class="card">
+      <div class="card-grid" data-reveal-stagger>
+        <article class="card tone-plant">
           <p class="eyebrow">Grow</p>
           <h3>生産する</h3>
           <p>植物を育て、動物を飼養し、素材の状態を観察します。気候や健康状態など、変化する条件に対応します。</p>
         </article>
-        <article class="card">
+        <article class="card tone-food">
           <p class="eyebrow">Make</p>
           <h3>加工する</h3>
           <p>食品や畜産物などへ価値を加えます。衛生、安全、品質、廃棄物や資源循環も含めて考えます。</p>
         </article>
-        <article class="card">
+        <article class="card tone-animal">
           <p class="eyebrow">Deliver</p>
           <h3>届ける</h3>
           <p>校内外での販売や地域活動を通じ、伝え方、価格、見せ方、相手の反応を学びます。</p>
@@ -69,7 +69,7 @@ const steps = [
   </section>
 
   <section class="section">
-    <div class="wrap content-grid">
+    <div class="wrap content-grid" data-reveal-stagger>
       <div class="prose">
         <SectionHeading eyebrow="Project learning" title="課題研究は、自分たちの問いから始まる" />
         <p>よりよく育てるには。安全でおいしい商品にするには。環境への負荷を減らすには。地域へどう伝えるか。実習で見つけた問いを、試作や実験、記録、発表へつなげます。</p>
@@ -85,7 +85,7 @@ const steps = [
     </div>
   </section>
 
-  <section class="section section--alt">
+  <section class="section section--tight section--alt">
     <div class="wrap button-row">
       <a class="button button--secondary" href={url('/departments/')}>3学科を比較する</a>
       <a class="button button--secondary" href={url('/career/')}>学びの先の進路を見る</a>

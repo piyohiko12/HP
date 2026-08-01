@@ -1,0 +1,33 @@
+---
+import { events } from "../data/site";
+
+const monthDay = new Intl.DateTimeFormat("ja-JP", {
+  month: "numeric",
+  timeZone: "Asia/Tokyo",
+});
+
+const dayLabel = new Intl.DateTimeFormat("ja-JP", {
+  day: "numeric",
+  weekday: "short",
+  timeZone: "Asia/Tokyo",
+});
+
+const toDate = (date: string) => new Date(`${date}T00:00:00+09:00`);
+---
+
+<ul class="event-rail" data-reveal-stagger tabindex="0" aria-label="2026年度の主な行事（横にスクロールできます）">
+  {events.map((event) => (
+    <li>
+      <article class="event-chip">
+        <p class="event-chip__date">
+          <time datetime={event.date}>
+            <span class="event-chip__month">{monthDay.format(toDate(event.date))}</span>
+            <span class="event-chip__day">{dayLabel.format(toDate(event.date))}</span>
+          </time>
+        </p>
+        <h3 class="event-chip__title">{event.title}</h3>
+        {event.audience && <p class="event-chip__meta">対象：{event.audience}</p>}
+      </article>
+    </li>
+  ))}
+</ul>

@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import SourceNote from '../components/SourceNote.astro';
 import CtaBand from '../components/CtaBand.astro';
+import FactGrid from '../components/FactGrid.astro';
 import { datedFacts, url } from '../data/site';
 
 const features = [
@@ -46,11 +47,11 @@ const features = [
   <section class="section">
     <div class="wrap">
       <SectionHeading title="農芸で身につく、実践の力" />
-      <div class="card-grid">
+      <div class="card-grid" data-reveal-stagger>
         {features.map((feature) => (
           <article class="card">
             <p class="eyebrow">FEATURE {feature.number}</p>
-            <h2>{feature.title}</h2>
+            <h3>{feature.title}</h3>
             <p>{feature.text}</p>
           </article>
         ))}
@@ -62,16 +63,7 @@ const features = [
   <section class="section section--alt">
     <div class="wrap">
       <SectionHeading eyebrow="Scale" title="数字は、学びの選択肢の広さを表す" />
-      <dl class="facts">
-        {datedFacts.slice(0, 3).map((fact) => (
-          <div class="fact">
-            <dt>{fact.label}</dt>
-            <dd>{fact.value}</dd>
-            <p>{fact.detail}</p>
-            <small>基準：{fact.asOf}</small>
-          </div>
-        ))}
-      </dl>
+      <FactGrid facts={datedFacts.slice(0, 3)} />
     </div>
   </section>
 

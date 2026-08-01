@@ -1,0 +1,79 @@
+---
+import { url } from "../data/site";
+
+interface HeroImage {
+  src: string;
+  alt: string;
+}
+
+interface HeroStat {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  badges: readonly string[];
+  titleLines: readonly string[];
+  /** titleLines のうち、マーカーで強調する行の添字。 */
+  markLine?: number;
+  lead: string;
+  stats: readonly HeroStat[];
+  images: readonly [HeroImage, HeroImage, HeroImage];
+}
+
+const { badges, titleLines, markLine = -1, lead, stats, images } = Astro.props;
+---
+
+<header class="hero">
+  <div class="hero__bg" aria-hidden="true">
+    {images.map((image, index) => (
+      <picture>
+        {image.src.endsWith(".webp") && (
+          <source srcset={url(image.src.replace(".webp", ".avif"))} type="image/avif" />
+        )}
+        <img
+          src={url(image.src)}
+          alt=""
+          width="640"
+          height="960"
+          loading={index === 0 ? "eager" : "lazy"}
+          fetchpriority={index === 0 ? "high" : "auto"}
+          decoding="async"
+        />
+      </picture>
+    ))}
+  </div>
+
+  <div class="wrap hero__inner">
+    <p class="hero__badges">
+      {badges.map((badge, index) => (
+        <span class={index === 0 ? "badge badge--sun" : "badge"}>{badge}</span>
+      ))}
+    </p>
+
+    <h1>
+      {titleLines.map((line, index) => (
+        <span class="hero__title-line">
+          {index === markLine ? <span class="mark">{line}</span> : line}
+        </span>
+      ))}
+    </h1>
+
+    <p class="hero__lead">{lead}</p>
+
+    <div class="hero__actions">
+      <slot />
+    </div>
+
+    <ul class="hero__stats">
+      {stats.map((stat) => (
+        <li class="hero-stat">
+          <b>{stat.value}</b>
+          <span>{stat.label}</span>
+        </li>
+      ))}
+    </ul>
+
+    <p class="hero__scroll" aria-hidden="true">SCROLL</p>
+  </div>
+</header>

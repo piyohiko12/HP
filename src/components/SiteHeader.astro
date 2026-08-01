@@ -1,5 +1,5 @@
 ---
-import { url } from "../data/site";
+import { official, url } from "../data/site";
 
 const navItems = [
   { href: "/features/", label: "学校の特色" },
@@ -19,7 +19,7 @@ const isCurrent = (href: string) =>
   href === "/" ? normalizedPath === "/" : normalizedPath.startsWith(href);
 ---
 
-<header class="site-header" data-site-header data-menu-open="false">
+<header class="site-header" data-site-header data-menu-open="false" data-scrolled="false">
   <div class="site-header__top">
     <div class="wrap site-header__top-inner">
       <span class="unofficial-badge">非公式PRサイト</span>
@@ -35,16 +35,22 @@ const isCurrent = (href: string) =>
       <span class="site-brand__guide">受験生向け PR GUIDE</span>
     </a>
 
-    <button
-      class="menu-toggle"
-      type="button"
-      aria-expanded="false"
-      aria-controls="site-navigation"
-      data-menu-toggle
-    >
-      <span class="menu-toggle__icon" aria-hidden="true">≡</span>
-      <span>メニュー</span>
-    </button>
+    <div class="site-header__actions">
+      <a class="header-cta" href={official.openSchool} target="_blank" rel="noopener noreferrer">
+        体験入学・説明会 <span aria-hidden="true">↗</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-navigation"
+        data-menu-toggle
+      >
+        <span class="menu-toggle__icon" aria-hidden="true">≡</span>
+        <span>メニュー</span>
+      </button>
+    </div>
   </div>
 
   <nav class="site-nav" id="site-navigation" aria-label="メインナビゲーション">
@@ -93,4 +99,24 @@ const isCurrent = (href: string) =>
   desktopQuery.addEventListener("change", (event) => {
     if (event.matches) setMenuState(false);
   });
+
+  /* 少しスクロールしたら告知バーをたたみ、ヘッダーを薄くする。 */
+  if (header) {
+    let ticking = false;
+    const syncScrolled = () => {
+      header.dataset.scrolled = String(window.scrollY > 64);
+      ticking = false;
+    };
+
+    syncScrolled();
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(syncScrolled);
+      },
+      { passive: true },
+    );
+  }
 </script>

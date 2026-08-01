@@ -11,7 +11,7 @@ import { official, url } from '../data/site';
   <PageHero eyebrow="School life" title="毎日の中に、季節と命がある。" lead="教室を出れば、畑、加工場、畜舎が学びの場。行事や部活動と専門実習が重なる、農芸高校ならではの学校生活です。" />
 
   <section class="section">
-    <div class="wrap content-grid">
+    <div class="wrap content-grid" data-reveal-stagger>
       <figure class="media-card">
         <picture>
           <source srcset={url('/media/school-life.avif')} type="image/avif" />
@@ -29,20 +29,20 @@ import { official, url } from '../data/site';
   </section>
 
   <section class="section section--alt">
-    <div class="wrap card-grid">
-      <article class="card">
+    <div class="wrap card-grid" data-reveal-stagger>
+      <article class="card tone-animal">
         <p class="eyebrow">100年の丘</p>
         <h2>動物と人をつなぐ活動</h2>
         <p>創立百周年記念事業で整備された「百年の丘」では、資源動物科ふれあい動物専攻が、動物の特性を生かした展示やふれあい活動を企画・運営します。</p>
         <SourceNote href="https://osaka-nougei.ed.jp/introduction/animal-assisted-education/" label="大阪府立農芸高等学校「百年の丘 動物園活動」" verifiedAt="2026-08-01" />
       </article>
-      <article class="card">
+      <article class="card tone-plant">
         <p class="eyebrow">Club activities</p>
         <h2>部活動と農業クラブ</h2>
         <p>運動部・文化部に加え、専攻で取り組む農業クラブがあります。活動日や募集状況は変わるため、見学時に最新情報と実習との両立を確認しましょう。</p>
         <SourceNote href="https://osaka-nougei.ed.jp/club/" label="大阪府立農芸高等学校「クラブ活動」" verifiedAt="2026-08-01" />
       </article>
-      <article class="card">
+      <article class="card tone-food">
         <p class="eyebrow">Uniform</p>
         <h2>制服と実習服</h2>
         <p>通常の学校生活では制服、専門実習では内容に合った実習服や装備を使います。購入品や指定は年度・学科で確認してください。</p>

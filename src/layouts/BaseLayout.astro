@@ -1,4 +1,5 @@
 ---
+import QuickCta from "../components/QuickCta.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { url } from "../data/site";
@@ -25,7 +26,7 @@ const socialImageAlt = "植物・食品・動物の学びを表現した大阪�
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     {noIndex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#164c3b" />
+    <meta name="theme-color" content="#0d3f31" />
     <meta name="color-scheme" content="light" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
@@ -44,7 +45,22 @@ const socialImageAlt = "植物・食品・動物の学びを表現した大阪�
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="manifest" href={url("/manifest.webmanifest")} />
     <title>{documentTitle}</title>
-    <script is:inline>document.documentElement.classList.add("has-js");</script>
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        root.classList.add("has-js");
+        const allowsMotion =
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          "IntersectionObserver" in window;
+        if (!allowsMotion) return;
+
+        root.classList.add("has-reveal", "has-motion");
+        /* 監視スクリプトが読み込めなかった場合でも、内容を隠したままにしない。 */
+        window.setTimeout(() => {
+          if (root.dataset.revealReady !== "1") root.classList.remove("has-reveal");
+        }, 3000);
+      })();
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -53,5 +69,33 @@ const socialImageAlt = "植物・食品・動物の学びを表現した大阪�
       <slot />
     </main>
     <SiteFooter />
+    <QuickCta />
+
+    <script>
+      const root = document.documentElement;
+      const targets = document.querySelectorAll<HTMLElement>("[data-reveal], [data-reveal-stagger]");
+
+      const revealAll = () => {
+        targets.forEach((element) => element.classList.add("is-revealed"));
+      };
+
+      if (!root.classList.contains("has-reveal") || targets.length === 0) {
+        revealAll();
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add("is-revealed");
+              observer.unobserve(entry.target);
+            }
+          },
+          { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+        );
+
+        targets.forEach((element) => observer.observe(element));
+        root.dataset.revealReady = "1";
+      }
+    </script>
   </body>
 </html>

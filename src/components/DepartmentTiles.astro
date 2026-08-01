@@ -1,0 +1,45 @@
+---
+import { departments, url } from "../data/site";
+
+const tones = {
+  "high-tech": { tone: "tone-plant", label: "育てる" },
+  food: { tone: "tone-food", label: "つくる" },
+  zoology: { tone: "tone-animal", label: "届ける" },
+} as const;
+---
+
+<ul class="dept-tiles" data-reveal-stagger>
+  {departments.map((department) => (
+    <li class={`dept-tile ${tones[department.slug].tone}`}>
+      <div class="dept-tile__media">
+        <picture>
+          <source srcset={url(department.image.replace(".webp", ".avif"))} type="image/avif" />
+          <img
+            src={url(department.image)}
+            alt={department.imageAlt}
+            width="960"
+            height="768"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+        <span class="dept-tile__badge">{tones[department.slug].label}</span>
+        <div class="dept-tile__on-media">
+          <p class="dept-tile__en">{department.englishName}</p>
+          <h3>{department.name}</h3>
+        </div>
+      </div>
+
+      <div class="dept-tile__body">
+        <p class="dept-tile__tagline">{department.tagline}</p>
+        <p class="dept-tile__summary">{department.summary}</p>
+        <ul class="tag-list" aria-label={`${department.name}の専攻`}>
+          {department.majors.map((major) => <li>{major}</li>)}
+        </ul>
+        <a class="dept-tile__link" href={url(`/departments/${department.slug}/`)}>
+          <span>{department.name}を見る</span>
+        </a>
+      </div>
+    </li>
+  ))}
+</ul>

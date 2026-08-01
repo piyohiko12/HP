@@ -1,0 +1,177 @@
+---
+import { departments, url } from "../data/site";
+
+const questions = [
+  {
+    title: "放課後まで夢中になれそうなのは？",
+    options: [
+      { slug: "high-tech", label: "土にふれて、植物を育てる" },
+      { slug: "food", label: "材料から、食べものをつくる" },
+      { slug: "zoology", label: "動物の世話をして、命を預かる" },
+    ],
+  },
+  {
+    title: "こつこつ続けるなら、どっち？",
+    options: [
+      { slug: "high-tech", label: "季節と天気を読んで観察する" },
+      { slug: "food", label: "分量と衛生を正確に守る" },
+      { slug: "zoology", label: "毎日決まった時間に世話をする" },
+    ],
+  },
+  {
+    title: "いつか関わってみたい世界は？",
+    options: [
+      { slug: "high-tech", label: "栽培・造園・農業の技術" },
+      { slug: "food", label: "商品づくりと食の仕事" },
+      { slug: "zoology", label: "畜産・動物・環境の仕事" },
+    ],
+  },
+] as const;
+
+const tones = {
+  "high-tech": "tone-plant",
+  food: "tone-food",
+  zoology: "tone-animal",
+} as const;
+---
+
+<section class="finder" aria-labelledby="finder-title" data-finder>
+  <div class="finder__head">
+    <p class="eyebrow">Find your field</p>
+    <h2 id="finder-title">3つの質問で、気になる学科から読む</h2>
+    <p class="section-heading__lead">
+      合否や適性を判定するものではありません。3学科のどのページから読むと分かりやすいかを決めるための、このサイト独自の道案内です。
+    </p>
+  </div>
+
+  <div class="finder__questions" data-finder-questions>
+    {questions.map((question, questionIndex) => (
+      <div class="finder__question">
+        <h3 id={`finder-q${questionIndex + 1}`}>
+          <span class="finder__number" aria-hidden="true">{questionIndex + 1}</span>
+          {question.title}
+        </h3>
+        <ul class="finder__options" aria-labelledby={`finder-q${questionIndex + 1}`}>
+          {question.options.map((option) => (
+            <li>
+              <button
+                class="finder__option"
+                type="button"
+                aria-pressed="false"
+                data-question={questionIndex}
+                data-slug={option.slug}
+              >
+                <span class="finder__option-mark" aria-hidden="true">✓</span>
+                <span>{option.label}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+
+  <div class="finder__result" data-finder-result aria-live="polite">
+    <div data-result="none">
+      <p class="finder__result-label">STEP 1 / 3</p>
+      <p class="finder__result-text">3つとも選ぶと、最初に読むとよい学科ページを表示します。</p>
+    </div>
+
+    {departments.map((department) => (
+      <div class={tones[department.slug]} data-result={department.slug} hidden>
+        <p class="finder__result-label">まず読んでみるなら</p>
+        <h3 class="finder__result-name">{department.name}</h3>
+        <p class="finder__result-text">{department.tagline}</p>
+        <div class="button-row">
+          <a class="button" href={url(`/departments/${department.slug}/`)}>{department.name}のページへ</a>
+          <a class="button button--secondary" href={url("/departments/")}>3学科を比較する</a>
+        </div>
+      </div>
+    ))}
+
+    <div data-result="mixed" hidden>
+      <p class="finder__result-label">まず読んでみるなら</p>
+      <h3 class="finder__result-name">3学科の比較ページ</h3>
+      <p class="finder__result-text">興味がきれいに分かれました。同じ軸で並べた比較ページから見るのが近道です。</p>
+      <div class="button-row">
+        <a class="button" href={url("/departments/")}>3学科を比較する</a>
+      </div>
+    </div>
+  </div>
+
+  <p class="finder__note">
+    <button class="finder__reset" type="button" data-finder-reset hidden>選び直す</button>
+  </p>
+
+  <div class="finder__fallback">
+    <p class="finder__result-text">3学科のページはこちらです。</p>
+    <div class="button-row">
+      {departments.map((department) => (
+        <a class="button button--secondary" href={url(`/departments/${department.slug}/`)}>{department.name}</a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  type Slug = string;
+
+  const finder = document.querySelector<HTMLElement>("[data-finder]");
+  const questions = finder?.querySelector<HTMLElement>("[data-finder-questions]");
+  const result = finder?.querySelector<HTMLElement>("[data-finder-result]");
+  const reset = finder?.querySelector<HTMLButtonElement>("[data-finder-reset]");
+
+  if (finder && questions && result && reset) {
+    const options = [...questions.querySelectorAll<HTMLButtonElement>(".finder__option")];
+    const panels = [...result.querySelectorAll<HTMLElement>("[data-result]")];
+    const total = new Set(options.map((option) => option.dataset.question)).size;
+    const answers = new Map<string, Slug>();
+
+    const show = (key: string) => {
+      for (const panel of panels) panel.hidden = panel.dataset.result !== key;
+    };
+
+    const update = () => {
+      reset.hidden = answers.size === 0;
+
+      if (answers.size < total) {
+        show("none");
+        const step = result.querySelector<HTMLElement>('[data-result="none"] .finder__result-label');
+        if (step) step.textContent = `STEP ${answers.size + 1} / ${total}`;
+        return;
+      }
+
+      const tally = new Map<Slug, number>();
+      for (const slug of answers.values()) tally.set(slug, (tally.get(slug) ?? 0) + 1);
+
+      const best = Math.max(...tally.values());
+      const leaders = [...tally.entries()].filter(([, count]) => count === best);
+      show(leaders.length === 1 ? leaders[0][0] : "mixed");
+    };
+
+    for (const option of options) {
+      option.addEventListener("click", () => {
+        const question = option.dataset.question;
+        const slug = option.dataset.slug;
+        if (!question || !slug) return;
+
+        for (const sibling of options) {
+          if (sibling.dataset.question !== question) continue;
+          sibling.setAttribute("aria-pressed", String(sibling === option));
+        }
+
+        answers.set(question, slug);
+        update();
+      });
+    }
+
+    reset.addEventListener("click", () => {
+      answers.clear();
+      for (const option of options) option.setAttribute("aria-pressed", "false");
+      update();
+      options[0]?.focus();
+    });
+
+    update();
+  }
+</script>

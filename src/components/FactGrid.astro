@@ -1,0 +1,23 @@
+---
+import type { DatedFact } from "../data/site";
+
+interface Props {
+  facts: DatedFact[];
+  columns?: 3 | 4;
+}
+
+const { facts, columns = 3 } = Astro.props;
+---
+
+<dl class={columns === 4 ? "facts facts--four" : "facts"} data-reveal-stagger>
+  {facts.map((fact) => (
+    <div class="fact">
+      <dt>{fact.label}</dt>
+      <dd>
+        <span class="fact__value">{fact.value}</span>
+        <span class="fact__detail">{fact.detail}</span>
+        <span class="fact__meta">基準：{fact.asOf}</span>
+      </dd>
+    </div>
+  ))}
+</dl>

@@ -4,6 +4,8 @@ import PageHero from '../../components/PageHero.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import SourceNote from '../../components/SourceNote.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import DepartmentFinder from '../../components/DepartmentFinder.astro';
+import DepartmentTiles from '../../components/DepartmentTiles.astro';
 import { departments, url } from '../../data/site';
 ---
 
@@ -12,8 +14,21 @@ import { departments, url } from '../../data/site';
 
   <section class="section">
     <div class="wrap">
+      <SectionHeading title="3つの入口" lead="写真をたどりながら、まず気になる学科をのぞいてみましょう。" />
+      <DepartmentTiles />
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-label="学科えらびの道案内">
+    <div class="wrap" data-reveal>
+      <DepartmentFinder />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
       <SectionHeading title="3学科をひと目で比較" lead="スマートフォンでは、表を横にスクロールできます。" />
-      <section class="table-wrap" tabindex="0" aria-label="3学科比較表">
+      <section class="table-wrap" tabindex="0" aria-label="3学科比較表" data-reveal>
         <table class="comparison-table">
           <thead>
             <tr>
@@ -50,17 +65,20 @@ import { departments, url } from '../../data/site';
   </section>
 
   <section class="section section--alt">
-    <div class="wrap card-grid">
-      {departments.map((department, index) => (
-        <article class="card">
-          <p class="eyebrow">0{index + 1}｜{department.englishName}</p>
-          <h2>{department.name}</h2>
-          <p>{department.summary}</p>
-          <h3>こんな人に</h3>
-          <ul>{department.fit.map((item) => <li>{item}</li>)}</ul>
-          <a class="button button--secondary" href={url(`/departments/${department.slug}/`)}>詳しく見る</a>
-        </article>
-      ))}
+    <div class="wrap">
+      <SectionHeading eyebrow="Who fits" title="こんな人に向いています" />
+      <div class="card-grid" data-reveal-stagger>
+        {departments.map((department, index) => (
+          <article class={`card tone-${['plant', 'food', 'animal'][index]}`}>
+            <p class="eyebrow">0{index + 1}｜{department.englishName}</p>
+            <h3>{department.name}</h3>
+            <ul>{department.fit.map((item) => <li>{item}</li>)}</ul>
+            <p class="button-row">
+              <a class="button button--secondary" href={url(`/departments/${department.slug}/`)}>詳しく見る</a>
+            </p>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 

@@ -24,11 +24,11 @@ const formatDate = (date: string) => dateFormatter.format(new Date(`${date}T00:0
     <div class="wrap">
       <p class="notice"><strong>このページは非公式の整理ページです。</strong>「受付中」などの申込状況は表示していません。日程は変更・中止になる場合があるため、申込前と参加直前に公式情報を確認してください。</p>
       <SectionHeading eyebrow="2026 school year" title="体験入学・学校説明会・農芸祭" lead="確認日：2026年8月1日。終了した行事も年間計画の参考として掲載しています。" />
-      <div class="card-grid">
+      <div class="card-grid" data-reveal-stagger>
         {events.map((event) => (
           <article class="card">
             <p class="eyebrow"><time datetime={event.date}>{formatDate(event.date)}</time></p>
-            <h2>{event.title}</h2>
+            <h3>{event.title}</h3>
             {event.time && <p><strong>時間：</strong>{event.time}</p>}
             {event.audience && <p><strong>対象：</strong>{event.audience}</p>}
             {event.note && <p>{event.note}</p>}
@@ -41,14 +41,14 @@ const formatDate = (date: string) => dateFormatter.format(new Date(`${date}T00:0
   </section>
 
   <section class="section section--alt">
-    <div class="wrap content-grid">
-      <article class="card">
+    <div class="wrap content-grid" data-reveal-stagger>
+      <article class="card tone-plant">
         <p class="eyebrow">Trial lesson</p>
         <h2>体験入学会</h2>
         <p>希望する学科の実習を体験し、学びの内容や作業の雰囲気を確認する機会です。服装、持ち物、集合時間、保護者の参加条件は公式の申込案内に従ってください。</p>
         <a class="button" href={official.trialEntry} target="_blank" rel="noopener noreferrer">公式の体験入学案内へ</a>
       </article>
-      <article class="card">
+      <article class="card tone-food">
         <p class="eyebrow">School briefing</p>
         <h2>学校説明会</h2>
         <p>公式案内では、入試・進路・学習活動の全体説明と、各学科の農場や実習施設の見学が予定されています。</p>
@@ -70,13 +70,13 @@ const formatDate = (date: string) => dateFormatter.format(new Date(`${date}T00:0
   <section class="section section--alt">
     <div class="wrap">
       <SectionHeading title="参加前に確認しておきたいこと" />
-      <ul class="content-grid">
-        <li class="card">希望する学科と体験内容</li>
-        <li class="card">実習服・靴・持ち物</li>
-        <li class="card">放課後・休日・長期休暇の実習</li>
-        <li class="card">通学経路とバス時刻</li>
-        <li class="card">資格・進路と必要な学習</li>
-        <li class="card">申込・欠席連絡の公式手順</li>
+      <ul class="checklist" data-reveal-stagger>
+        <li>希望する学科と体験内容</li>
+        <li>実習服・靴・持ち物</li>
+        <li>放課後・休日・長期休暇の実習</li>
+        <li>通学経路とバス時刻</li>
+        <li>資格・進路と必要な学習</li>
+        <li>申込・欠席連絡の公式手順</li>
       </ul>
       <p><a href={url('/parents/')}>保護者向け確認ポイントも見る</a></p>
     </div>
