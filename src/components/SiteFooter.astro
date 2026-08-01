@@ -1,0 +1,66 @@
+---
+import { url } from "../data/site";
+
+const footerLinks = [
+  { href: "/features/", label: "学校の特色" },
+  { href: "/departments/", label: "3学科を知る" },
+  { href: "/learning/", label: "農芸の学び" },
+  { href: "/school-life/", label: "学校生活" },
+  { href: "/career/", label: "進路" },
+  { href: "/admissions/", label: "入試・体験入学" },
+  { href: "/parents/", label: "保護者の方へ" },
+  { href: "/access/", label: "アクセス" },
+];
+
+const policyLinks = [
+  { href: "/sources/", label: "出典・素材について" },
+  { href: "/privacy/", label: "プライバシー" },
+  { href: "/accessibility/", label: "アクセシビリティ" },
+];
+---
+
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <div class="site-footer__about">
+      <span class="unofficial-badge unofficial-badge--footer">非公式PRサイト</span>
+      <p class="site-footer__title">大阪府立農芸高等学校<br />受験生向け PR GUIDE</p>
+      <p>
+        このサイトは、受験生・保護者が農芸高校の学びを知るための非公式ガイドです。学校公式サイトの代わりとなるものではありません。
+      </p>
+      <a class="footer-official-link" href="https://osaka-nougei.ed.jp/">
+        大阪府立農芸高等学校 公式サイト <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <nav class="site-footer__nav" aria-label="フッターナビゲーション">
+      <p class="site-footer__heading">サイト案内</p>
+      <ul>
+        {footerLinks.map((item) => (
+          <li><a href={url(item.href)}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="site-footer__contact">
+      <p class="site-footer__heading">所在地</p>
+      <address>
+        〒587-0051<br />
+        大阪府堺市美原区北余部595-1
+      </address>
+      <p class="site-footer__caution">
+        日程・募集要項・申込状況など、時期により変わる情報は必ず公式発表をご確認ください。
+      </p>
+    </div>
+  </div>
+
+  <div class="site-footer__bottom">
+    <div class="wrap site-footer__bottom-inner">
+      <ul aria-label="方針・出典">
+        {policyLinks.map((item) => (
+          <li><a href={url(item.href)}>{item.label}</a></li>
+        ))}
+      </ul>
+      <p><small>© 2026 大阪府立農芸高等学校 受験生向け非公式PRガイド（学校非公式）</small></p>
+    </div>
+  </div>
+</footer>

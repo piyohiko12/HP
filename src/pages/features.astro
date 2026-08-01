@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import SourceNote from '../components/SourceNote.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { datedFacts, url } from '../data/site';
+
+const features = [
+  {
+    number: '01',
+    title: '命を扱う学び',
+    text: '植物の栽培、動物の飼育、食品の製造を、自分の責任で行います。生産物を食へつなぐ収穫感謝祭や家畜慰霊祭も、命と自然の恩恵を考える機会です。',
+  },
+  {
+    number: '02',
+    title: '約90,000㎡の実習環境',
+    text: '畑、温室、果樹園、畜舎、食品加工施設など、専門を実物から学べるフィールドが校内に広がります。',
+  },
+  {
+    number: '03',
+    title: '3学科13専攻',
+    text: '植物、食品、動物を入口に、果樹や製菓、酪農などへ専門を深めます。好きな対象と、身につけたい技術の両方から選べます。',
+  },
+  {
+    number: '04',
+    title: '生産から販売まで',
+    text: 'つくった農産物や加工品を販売し、消費者の反応を次の改善へつなげます。農業の6次産業化を、実践の流れで学びます。',
+  },
+  {
+    number: '05',
+    title: '地域・企業との連携',
+    text: '企業と連携した商品や飼料の開発、食育活動、校外販売、地域の緑化活動など、学校の外に学びを広げます。',
+  },
+  {
+    number: '06',
+    title: '資格に挑戦',
+    text: '日本農業技術検定をはじめ、学科の専門性に応じて造園、食品、動物、機械などに関わる検定・資格・講習へ挑戦できます。',
+  },
+];
+---
+
+<BaseLayout title="農芸高校の魅力" description="命を扱う実習、約9万平方メートルの環境、3学科13専攻など、大阪府立農芸高等学校の魅力を紹介します。">
+  <PageHero eyebrow="Features" title="ここにしかない学びを、6つの視点で。" lead="農業を学ぶことは、生産の技術だけを覚えることではありません。命、食、環境、地域、仕事をつなげて考える3年間です。" />
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title="農芸で身につく、実践の力" />
+      <div class="card-grid">
+        {features.map((feature) => (
+          <article class="card">
+            <p class="eyebrow">FEATURE {feature.number}</p>
+            <h2>{feature.title}</h2>
+            <p>{feature.text}</p>
+          </article>
+        ))}
+      </div>
+      <SourceNote href="https://osaka-nougei.ed.jp/educational/feature2025/" label="大阪府立農芸高等学校「農芸高校 6つの魅力」" verifiedAt="2026-08-01" />
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <SectionHeading eyebrow="Scale" title="数字は、学びの選択肢の広さを表す" />
+      <dl class="facts">
+        {datedFacts.slice(0, 3).map((fact) => (
+          <div class="fact">
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+            <p>{fact.detail}</p>
+            <small>基準：{fact.asOf}</small>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap prose">
+      <SectionHeading eyebrow="Be honest" title="楽しいだけではない。それが、本物の実習。" />
+      <p>植物の生育や動物の健康、食品の安全は、授業の時間割だけに合わせてはくれません。学科や専攻によって、放課後・休日・長期休暇の管理実習や当番があります。</p>
+      <p>「好き」という気持ちに、観察、衛生、記録、チームワーク、継続する責任を重ねる。それが農芸高校の専門学習です。体験入学では、作業内容だけでなく、年間の実習や当番についても確認しておくことをおすすめします。</p>
+      <p><a href={url('/departments/')}>学科ごとの学びと負担を比較する</a></p>
+      <SourceNote href="https://osaka-nougei.ed.jp/entrance/" label="大阪府立農芸高等学校「入試情報・求める生徒像」" verifiedAt="2026-08-01" />
+    </div>
+  </section>
+
+  <CtaBand title="自分の「好き」は、どの学科で深まる？" text="3学科を、興味・実習・資格・進路・実習負担の同じ軸で比べてみましょう。" />
+</BaseLayout>

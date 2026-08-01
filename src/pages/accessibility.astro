@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+---
+
+<BaseLayout title="アクセシビリティ" description="非公式PRサイトのアクセシビリティ方針、実装項目、対象範囲、既知の制約を案内します。">
+  <PageHero eyebrow="Accessibility" title="できるだけ多くの人に、同じ情報を。" lead="WCAG 2.2のレベルAAを目標に、キーボード操作、読みやすさ、十分なコントラスト、動きの軽減に配慮します。" />
+
+  <section class="section">
+    <div class="wrap prose">
+      <SectionHeading title="実装している配慮" />
+      <ul>
+        <li>本文へ移動するスキップリンクを設けます。</li>
+        <li>見出し、ランドマーク、リスト、表を意味に沿って構造化します。</li>
+        <li>キーボードだけでメニューやリンクを操作でき、フォーカス位置を見失わない表示にします。</li>
+        <li>本文と背景、操作要素のコントラストを確保し、学科を色だけで区別しません。</li>
+        <li>操作領域を十分な大きさにし、スマートフォンでも読みやすくします。</li>
+        <li>画像に内容に応じた代替テキストを設定します。装飾画像は読み上げの対象外にします。</li>
+        <li>自動再生動画、自動カルーセル、点滅を使用しません。</li>
+        <li>動きを減らすOS設定が有効な場合、不要なアニメーションを抑えます。</li>
+      </ul>
+
+      <h2>対象範囲</h2>
+      <p><code>https://piyohiko12.github.io/HP/</code> 配下の、この非公式PRサイトを対象とします。リンク先の学校公式サイト、大阪府サイト、地図、SNS等は各運営者の管理範囲です。</p>
+
+      <h2>既知の制約</h2>
+      <p>外部サイトから取得したPDFや移動先ページのアクセシビリティは、本サイトでは変更できません。比較表は小さな画面で横スクロールを必要としますが、キーボードでもスクロール領域へ移動できるようにしています。</p>
+
+      <h2>改善</h2>
+      <p>公開前にキーボード操作、拡大表示、配色、見出し構造、代替テキストを確認します。内容や実装を更新した際も同じ観点で再確認します。方針の最終確認日：2026年8月1日。</p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { departments, url } from '../../data/site';
+---
+
+<BaseLayout title="3学科を比較する" description="大阪府立農芸高等学校のハイテク農芸科、食品加工科、資源動物科を共通の軸で比較します。">
+  <PageHero eyebrow="Departments" title="入口は、植物・食品・動物。" lead="実習内容、専攻、資格・進路、授業外の活動まで見比べて、いちばん夢中になれそうな学科を探してください。" />
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title="3学科をひと目で比較" lead="スマートフォンでは、表を横にスクロールできます。" />
+      <section class="table-wrap" tabindex="0" aria-label="3学科比較表">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th scope="col">比べる軸</th>
+              {departments.map((department) => <th scope="col">{department.name}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">学びの中心</th>
+              {departments.map((department) => <td>{department.tagline}</td>)}
+            </tr>
+            <tr>
+              <th scope="row">専攻</th>
+              {departments.map((department) => <td>{department.majors.join('／')}</td>)}
+            </tr>
+            <tr>
+              <th scope="row">主な実習</th>
+              {departments.map((department) => <td><ul>{department.practicals.slice(0, 3).map((item) => <li>{item}</li>)}</ul></td>)}
+            </tr>
+            <tr>
+              <th scope="row">進路の例</th>
+              {departments.map((department) => <td>{department.careers.join('／')}</td>)}
+            </tr>
+            <tr>
+              <th scope="row">知っておきたいこと</th>
+              {departments.map((department) => <td>{department.commitment}</td>)}
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <SourceNote href="https://osaka-nougei.ed.jp/educational/" label="大阪府立農芸高等学校「教育内容」および各学科公式ページ" verifiedAt="2026-08-01" />
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap card-grid">
+      {departments.map((department, index) => (
+        <article class="card">
+          <p class="eyebrow">0{index + 1}｜{department.englishName}</p>
+          <h2>{department.name}</h2>
+          <p>{department.summary}</p>
+          <h3>こんな人に</h3>
+          <ul>{department.fit.map((item) => <li>{item}</li>)}</ul>
+          <a class="button button--secondary" href={url(`/departments/${department.slug}/`)}>詳しく見る</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand title="迷ったら、実習を体験して比べる。" text="写真や文章だけで決めず、公式の体験入学で、作業の手触りと先生・在校生の雰囲気を確かめましょう。" />
+</BaseLayout>

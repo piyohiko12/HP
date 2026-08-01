@@ -1,0 +1,12 @@
+{
+  "id": "/HP/",
+  "name": "大阪府立農芸高等学校 非公式PRサイト",
+  "short_name": "農芸高校PR",
+  "description": "大阪府立農芸高等学校に関心を持つ中学生・保護者のための非公式ガイド",
+  "lang": "ja",
+  "start_url": "/HP/",
+  "scope": "/HP/",
+  "display": "browser",
+  "background_color": "#F7F1E3",
+  "theme_color": "#164C3B"
+}

@@ -1,0 +1,20 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  verifiedAt?: string;
+  asOf?: string;
+}
+
+const { href, label, verifiedAt, asOf } = Astro.props;
+---
+
+<div class="source-note">
+  <span class="source-note__mark" aria-hidden="true">i</span>
+  <p>
+    <span class="source-note__label">出典：</span><a href={href}>{label}</a>
+    {asOf && <span class="source-note__date">（{asOf}時点</span>}
+    {verifiedAt && <span class="source-note__date">{asOf ? `・${verifiedAt}確認）` : `（${verifiedAt}確認）`}</span>}
+    {asOf && !verifiedAt && <span class="source-note__date">）</span>}
+  </p>
+</div>

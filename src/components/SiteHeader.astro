@@ -1,0 +1,96 @@
+---
+import { url } from "../data/site";
+
+const navItems = [
+  { href: "/features/", label: "学校の特色" },
+  { href: "/departments/", label: "3学科" },
+  { href: "/learning/", label: "学び" },
+  { href: "/school-life/", label: "学校生活" },
+  { href: "/career/", label: "進路" },
+  { href: "/admissions/", label: "入試・体験" },
+  { href: "/parents/", label: "保護者の方へ" },
+  { href: "/access/", label: "アクセス" },
+];
+
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+const relativePath = Astro.url.pathname.slice(basePath.length) || "/";
+const normalizedPath = relativePath.endsWith("/") ? relativePath : `${relativePath}/`;
+const isCurrent = (href: string) =>
+  href === "/" ? normalizedPath === "/" : normalizedPath.startsWith(href);
+---
+
+<header class="site-header" data-site-header data-menu-open="false">
+  <div class="site-header__top">
+    <div class="wrap site-header__top-inner">
+      <span class="unofficial-badge">非公式PRサイト</span>
+      <p>最新情報・申込・問い合わせは学校公式サイトでご確認ください。</p>
+      <a href="https://osaka-nougei.ed.jp/">学校公式サイト <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <div class="wrap site-header__main">
+    <a class="site-brand" href={url("/")} aria-label="大阪府立農芸高等学校 PRガイド トップ">
+      <span class="site-brand__small">大阪府立</span>
+      <span class="site-brand__name">農芸高等学校</span>
+      <span class="site-brand__guide">受験生向け PR GUIDE</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-navigation"
+      data-menu-toggle
+    >
+      <span class="menu-toggle__icon" aria-hidden="true">≡</span>
+      <span>メニュー</span>
+    </button>
+  </div>
+
+  <nav class="site-nav" id="site-navigation" aria-label="メインナビゲーション">
+    <div class="wrap">
+      <ul>
+        {navItems.map((item) => (
+          <li>
+            <a href={url(item.href)} aria-current={isCurrent(item.href) ? "page" : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-site-header]");
+  const toggle = header?.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const navigation = header?.querySelector<HTMLElement>("#site-navigation");
+
+  const setMenuState = (isOpen: boolean) => {
+    if (!header || !toggle) return;
+    header.dataset.menuOpen = String(isOpen);
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    toggle.querySelector<HTMLElement>(".menu-toggle__icon")?.replaceChildren(isOpen ? "×" : "≡");
+  };
+
+  toggle?.addEventListener("click", () => {
+    setMenuState(toggle.getAttribute("aria-expanded") !== "true");
+  });
+
+  navigation?.addEventListener("click", (event) => {
+    if ((event.target as HTMLElement).closest("a")) setMenuState(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") {
+      setMenuState(false);
+      toggle.focus();
+    }
+  });
+
+  const desktopQuery = window.matchMedia("(min-width: 64rem)");
+  desktopQuery.addEventListener("change", (event) => {
+    if (event.matches) setMenuState(false);
+  });
+</script>

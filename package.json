@@ -1,0 +1,28 @@
+{
+  "name": "nougei-pr-guide",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check && node scripts/validate-content.mjs",
+    "validate:html": "html-validate \"dist/**/*.html\"",
+    "validate:links": "node scripts/validate-links.mjs",
+    "test": "npm run check && npm run build && npm run validate:html && npm run validate:links"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "latest",
+    "astro": "^7.0.0",
+    "sharp": "latest"
+  },
+  "devDependencies": {
+    "@astrojs/check": "latest",
+    "html-validate": "latest",
+    "typescript": "latest"
+  }
+}

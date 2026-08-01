@@ -1,0 +1,44 @@
+---
+import { url } from "../data/site";
+
+interface Props {
+  title?: string;
+  text?: string;
+  href?: string;
+  label?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+}
+
+const {
+  title = "まずは、農芸を体験してみよう。",
+  text = "体験入学・学校説明会の日程や申込状況は、学校公式サイトで最新情報をご確認ください。",
+  href = "https://osaka-nougei.ed.jp/openschool/",
+  label = "体験入学・説明会を公式サイトで確認",
+  secondaryHref = "/departments/",
+  secondaryLabel = "3学科を比較する",
+} = Astro.props;
+
+const resolveHref = (value: string) => /^https?:\/\//.test(value) ? value : url(value);
+const isExternal = (value: string) => /^https?:\/\//.test(value);
+---
+
+<aside class="cta-band" aria-labelledby="cta-band-title">
+  <div class="wrap cta-band__inner">
+    <div>
+      <p class="eyebrow eyebrow--light">NEXT STEP</p>
+      <h2 id="cta-band-title">{title}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="cta-band__actions">
+      <a class="button button--light" href={resolveHref(href)}>
+        {label} {isExternal(href) && <span aria-hidden="true">↗</span>}
+      </a>
+      {secondaryHref && secondaryLabel && (
+        <a class="button button--outline-light" href={resolveHref(secondaryHref)}>
+          {secondaryLabel} {isExternal(secondaryHref) && <span aria-hidden="true">↗</span>}
+        </a>
+      )}
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { datedFacts, sourceRefs } from '../data/site';
+
+const assets = [
+  {
+    file: 'hero-plant / departments/high-tech',
+    subject: '植物・栽培実習',
+    source: 'ハイテク農芸科 公式ページ',
+    href: 'https://osaka-nougei.ed.jp/educational/high-tech/',
+    permission: '再利用許可済み',
+    alt: '農場で実ったぶどうの房',
+    processing: 'ローカル保存、AVIF・WebP化、メタデータ除去',
+  },
+  {
+    file: 'hero-food / departments/food',
+    subject: '食品加工実習',
+    source: '食品加工科 公式ページ',
+    href: 'https://osaka-nougei.ed.jp/educational/food/',
+    permission: '再利用許可済み',
+    alt: '学校で焼き上げたパン／学校で製造された瓶詰めや缶詰などの加工品',
+    processing: 'ローカル保存、AVIF・WebP化、メタデータ除去',
+  },
+  {
+    file: 'hero-animal / departments/zoology',
+    subject: '動物飼育実習',
+    source: '資源動物科 公式ページ',
+    href: 'https://osaka-nougei.ed.jp/educational/zoology/',
+    permission: '再利用許可済み',
+    alt: '手のひらに乗せた雛',
+    processing: 'ローカル保存、AVIF・WebP化、メタデータ除去',
+  },
+  {
+    file: 'school-life',
+    subject: '百年の丘・動物園活動',
+    source: '「百年の丘」動物園活動 公式ページ',
+    href: 'https://osaka-nougei.ed.jp/introduction/animal-assisted-education/',
+    permission: '再利用許可済み',
+    alt: '百年の丘の動物園活動を見学する来場者',
+    processing: 'ローカル保存、AVIF・WebP化、メタデータ除去。顔が識別しにくい構図を使用',
+  },
+  {
+    file: 'social-card',
+    subject: '植物・食品・動物を表す共有カード用イラスト',
+    source: 'AI生成（本サイト用）',
+    href: undefined,
+    permission: '本サイト用に生成。校章・文字・識別できる人物を含まない',
+    alt: 'ぶどう、パンとジャム、手のひらの雛を描いたイラスト',
+    processing: 'JPEG・WebP化、メタデータ除去',
+  },
+];
+---
+
+<BaseLayout title="出典・確認日" description="非公式PRサイトで参照した大阪府立農芸高等学校、大阪府、農林水産省の情報源と、数字・画像の確認記録です。">
+  <PageHero eyebrow="Sources & editorial policy" title="根拠と更新日を、見える場所に。" lead="学校選びに関わる情報だから、公式情報を優先し、数字には年度と条件を付けています。" />
+
+  <section class="section">
+    <div class="wrap prose">
+      <p class="notice"><strong>本サイトは大阪府立農芸高等学校の公式サイトではありません。</strong>受験生向けに公式情報を再編集した非公式PRサイトです。最新情報、申込、問い合わせは各公式ページをご利用ください。</p>
+      <SectionHeading title="編集方針" />
+      <ul>
+        <li>学校公式サイト、大阪府、大阪府教育委員会、国の機関を一次情報として優先します。</li>
+        <li>偏差値、口コミ点数、出典を確認できない「全国唯一」などは掲載しません。</li>
+        <li>数値には基準年度、集計範囲、確認日を付け、条件の異なる数字を混ぜません。</li>
+        <li>日程・入試・資格・費用など変更される情報は、公式ページへ直接案内します。</li>
+        <li>N-E.X.T.は採択後に整備・開発を進める計画として扱い、導入済みとは表現しません。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <SectionHeading title="参照した一次情報" />
+      <ol class="source-list">
+        {sourceRefs.map((source) => (
+          <li>
+            <a href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a>
+            <span> — {source.publisher}／確認日 {source.verifiedAt}</span>
+            {source.note && <p>{source.note}</p>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title="掲載している数字の台帳" />
+      <section class="table-wrap" tabindex="0" aria-label="掲載数値と出典の一覧">
+        <table class="comparison-table">
+          <thead><tr><th scope="col">項目</th><th scope="col">値</th><th scope="col">基準</th><th scope="col">条件・範囲</th><th scope="col">出典ID</th></tr></thead>
+          <tbody>
+            {datedFacts.map((fact) => (
+              <tr><th scope="row">{fact.label}</th><td>{fact.value}</td><td>{fact.asOf}</td><td>{fact.detail}</td><td><code>{fact.sourceId}</code></td></tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <SectionHeading title="画像素材台帳" lead="公式サイトから再利用許可を得た素材を、外部直リンクせずローカルで配信します。人物の同意が確認できない場合は、顔が識別しにくい構図を優先します。" />
+      <section class="table-wrap" tabindex="0" aria-label="画像素材の出典と許可状態">
+        <table class="comparison-table">
+          <thead><tr><th scope="col">ローカルファイル</th><th scope="col">内容</th><th scope="col">出典ページ</th><th scope="col">許可状態</th><th scope="col">代替テキスト</th><th scope="col">処理</th></tr></thead>
+          <tbody>{assets.map((asset) => <tr><th scope="row"><code>{asset.file}</code></th><td>{asset.subject}</td><td>{asset.href ? <a href={asset.href} target="_blank" rel="noopener noreferrer">{asset.source}</a> : asset.source}</td><td>{asset.permission}</td><td>{asset.alt}</td><td>{asset.processing}</td></tr>)}</tbody>
+        </table>
+      </section>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,91 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { departments, official, url, type Department } from '../../data/site';
+
+export const getStaticPaths = (() => departments.map((department) => ({
+  params: { slug: department.slug },
+  props: { department },
+}))) satisfies GetStaticPaths;
+
+interface Props {
+  department: Department;
+}
+
+const { department } = Astro.props;
+const currentIndex = departments.findIndex((item) => item.slug === department.slug);
+const nextDepartment = departments[(currentIndex + 1) % departments.length];
+---
+
+<BaseLayout title={department.name} description={`${department.name}の専攻、実習、資格、進路、知っておきたい実習負担を紹介します。`}>
+  <PageHero eyebrow={department.englishName} title={department.name} lead={department.tagline} />
+
+  <section class="section">
+    <div class="wrap content-grid">
+      <div class="prose">
+        <SectionHeading title="何を学ぶ学科？" />
+        <p>{department.summary}</p>
+        <h3>こんな人に向いています</h3>
+        <ul>{department.fit.map((item) => <li>{item}</li>)}</ul>
+      </div>
+      <figure class="media-card">
+        <picture>
+          <source srcset={url(department.image.replace('.webp', '.avif'))} type="image/avif" />
+          <img src={url(department.image)} alt={department.imageAlt} width="960" height="720" />
+        </picture>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <SectionHeading eyebrow="Specialties" title="専攻で、好きな分野を深掘りする" />
+      <ul class="tag-list">
+        {department.majors.map((major) => <li>{major}専攻</li>)}
+      </ul>
+      <p>専攻の決まり方や選択時期は変更される可能性があります。体験入学・学校説明会で最新の案内を確認してください。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap content-grid">
+      <article>
+        <SectionHeading eyebrow="Practice" title="主な実習" />
+        <ul>{department.practicals.map((item) => <li>{item}</li>)}</ul>
+      </article>
+      <article>
+        <SectionHeading eyebrow="Qualifications" title="資格・講習への挑戦例" />
+        <ul>{department.qualifications.map((item) => <li>{item}</li>)}</ul>
+        <p><small>資格・検定は年度、選択科目、受験条件等により異なります。取得を保証するものではありません。</small></p>
+      </article>
+      <article>
+        <SectionHeading eyebrow="Future" title="進路の方向性" />
+        <ul>{department.careers.map((item) => <li>{item}</li>)}</ul>
+        <p><a href={url('/career/')}>学校全体の進路実績を見る</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap prose">
+      <SectionHeading eyebrow="Before you choose" title="入学前に知っておきたいこと" />
+      <p class="notice">{department.commitment}</p>
+      <p>体験入学では「どんな作業が自分に合うか」だけでなく、「年間を通して続けられそうか」「当番や服装・持ち物は何か」も質問してみましょう。</p>
+      <SourceNote href={department.sourceUrl} label={`大阪府立農芸高等学校「${department.name}」`} verifiedAt={department.verifiedAt} />
+    </div>
+  </section>
+
+  <nav class="section department-nav" aria-label="学科ページの移動">
+    <div class="wrap button-row">
+      <a class="button button--secondary" href={url('/departments/')}>3学科の比較へ戻る</a>
+      <a class="button button--secondary" href={url(`/departments/${nextDepartment.slug}/`)}>次の学科：{nextDepartment.name}</a>
+      <a class="button" href={official.openSchool} target="_blank" rel="noopener noreferrer">公式の体験入学を確認</a>
+    </div>
+  </nav>
+
+  <CtaBand title="専門は、体験してから選ぶ。" text="授業、施設、当番、進路について、公式の体験入学・説明会で直接確認してください。" />
+</BaseLayout>

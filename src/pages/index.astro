@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import SourceNote from '../components/SourceNote.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ThreePanelHero from '../components/ThreePanelHero.astro';
+import { departments, datedFacts, official, url } from '../data/site';
+
+const heroPanels = [
+  { label: '育てる', title: '植物と季節を読む', imageSrc: '/media/hero-plant.webp', imageAlt: '農場で実ったぶどうの房', href: '/departments/high-tech/' },
+  { label: 'つくる', title: '素材を食品へ変える', imageSrc: '/media/hero-food.webp', imageAlt: '学校で焼き上げたパン', href: '/departments/food/' },
+  { label: '届ける', title: '動物・食・地域を結ぶ', imageSrc: '/media/hero-animal.webp', imageAlt: '手のひらに乗せた雛', href: '/departments/zoology/' },
+] as const;
+---
+
+<BaseLayout
+  title="大阪府立農芸高等学校 非公式PRサイト"
+  description="植物・食品・動物を実習で学ぶ大阪府立農芸高等学校を、受験生と保護者向けに紹介する非公式PRサイトです。"
+>
+  <PageHero
+    eyebrow="大阪府堺市美原区｜受験生・保護者向け非公式PRサイト"
+    title="育てる。つくる。届ける。命と食の未来を、自分の手で。"
+    lead="植物・食品・動物。3学科13専攻の本物の実習から、好きが進路に変わる。"
+  />
+
+  <section class="section" aria-label="農芸高校で出会う3つの学び">
+    <div class="wrap">
+      <ThreePanelHero panels={heroPanels} />
+    </div>
+    <div class="wrap button-row">
+      <a class="button" href={official.openSchool} target="_blank" rel="noopener noreferrer">体験入学・説明会を公式サイトで確認</a>
+      <a class="button button--secondary" href={url('/departments/')}>3学科を比較する</a>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <SectionHeading eyebrow="Choose your field" title="好きの入口から、学科を選ぶ" lead="どの学科も、生産だけでなく加工・流通・販売や地域とのつながりまで学びます。" />
+      <div class="card-grid">
+        {departments.map((department, index) => (
+          <article class="card">
+            <p class="eyebrow">0{index + 1}｜{department.englishName}</p>
+            <h3>{department.name}</h3>
+            <p>{department.tagline}</p>
+            <p>{department.summary}</p>
+            <a href={url(`/departments/${department.slug}/`)}>{department.name}を詳しく見る<span aria-hidden="true"> →</span></a>
+          </article>
+        ))}
+      </div>
+      <SourceNote href="https://osaka-nougei.ed.jp/educational/" label="大阪府立農芸高等学校「教育内容」" verifiedAt="2026-08-01" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading eyebrow="Learning in numbers" title="学びを数字で見る" lead="数字は年度や条件によって変わるため、出典と基準を添えて紹介します。" />
+      <dl class="facts">
+        {datedFacts.slice(0, 4).map((fact) => (
+          <div class="fact">
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+            <p>{fact.detail}</p>
+            <small>基準：{fact.asOf}</small>
+          </div>
+        ))}
+      </dl>
+      <p><a href={url('/sources/')}>数字の出典と確認日を見る</a></p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap content-grid">
+      <article class="card">
+        <p class="eyebrow">Hands-on</p>
+        <h2>本物の実習</h2>
+        <p>育て、加工し、届ける。教室で得た知識を、農場や加工施設で確かめます。</p>
+        <a href={url('/learning/')}>3年間の学びを見る</a>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Campus life</p>
+        <h2>学校生活</h2>
+        <p>農芸祭や百年の丘、部活動。実習当番を含む、農芸高校ならではの日常を紹介します。</p>
+        <a href={url('/school-life/')}>学校生活を見る</a>
+      </article>
+      <article class="card">
+        <p class="eyebrow">After graduation</p>
+        <h2>進学も、就職も</h2>
+        <p>専門を深める進学から、実習経験を生かす就職まで。卒業後の選択肢を確認できます。</p>
+        <a href={url('/career/')}>進路を見る</a>
+      </article>
+    </div>
+  </section>
+
+  <CtaBand title="画面の中だけでは、わからないことがある。" text="農場の広さ、実習の空気、動物との距離。公式の体験入学・学校説明会で確かめてください。" />
+</BaseLayout>

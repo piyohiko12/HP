@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import SourceNote from '../components/SourceNote.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { url } from '../data/site';
+
+const steps = [
+  {
+    year: '1年次',
+    title: '基礎を広く体験する',
+    text: '普通科目とともに、農業と環境、農業と情報、総合実習などを通して、安全な作業、観察、記録、チームで動く基本を身につけます。',
+  },
+  {
+    year: '2年次',
+    title: '専攻で専門を深める',
+    text: '学科の中の専攻・農業クラブで、対象とする植物、食品、動物を継続して扱います。生産や製造の技術を、科学的な知識と結びつけます。',
+  },
+  {
+    year: '3年次',
+    title: '課題研究で答えをつくる',
+    text: '自分たちで課題を設定し、調査、試作、検証、改善、発表へ進みます。販売や地域連携を通じ、相手に価値を届けるところまで学びます。',
+  },
+];
+---
+
+<BaseLayout title="3年間の学び" description="大阪府立農芸高等学校で、基礎から専攻、課題研究、生産・加工・販売へ進む学びの流れを紹介します。">
+  <PageHero eyebrow="Learning journey" title="知る。試す。深める。届ける。" lead="実物を扱うから、疑問が生まれる。試して、記録して、仲間と改善する。その積み重ねが専門性になります。" />
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title="3年間のステップ" lead="学科や年度によって科目・専攻の運用は異なります。ここでは公式の教育内容をもとに、成長の流れを整理しています。" />
+      <ol class="timeline">
+        {steps.map((step) => (
+          <li class="timeline__item">
+            <p class="eyebrow">{step.year}</p>
+            <h2>{step.title}</h2>
+            <p>{step.text}</p>
+          </li>
+        ))}
+      </ol>
+      <SourceNote href="https://osaka-nougei.ed.jp/educational/" label="大阪府立農芸高等学校「教育内容」および各学科教育課程" verifiedAt="2026-08-01" />
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <SectionHeading eyebrow="From field to market" title="生産・加工・販売を、ひとつの流れで" />
+      <div class="content-grid">
+        <article class="card">
+          <p class="eyebrow">Grow</p>
+          <h3>生産する</h3>
+          <p>植物を育て、動物を飼養し、素材の状態を観察します。気候や健康状態など、変化する条件に対応します。</p>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Make</p>
+          <h3>加工する</h3>
+          <p>食品や畜産物などへ価値を加えます。衛生、安全、品質、廃棄物や資源循環も含めて考えます。</p>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Deliver</p>
+          <h3>届ける</h3>
+          <p>校内外での販売や地域活動を通じ、伝え方、価格、見せ方、相手の反応を学びます。</p>
+        </article>
+      </div>
+      <SourceNote href="https://osaka-nougei.ed.jp/educational/feature2025/" label="大阪府立農芸高等学校「農芸高校 6つの魅力」" verifiedAt="2026-08-01" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap content-grid">
+      <div class="prose">
+        <SectionHeading eyebrow="Project learning" title="課題研究は、自分たちの問いから始まる" />
+        <p>よりよく育てるには。安全でおいしい商品にするには。環境への負荷を減らすには。地域へどう伝えるか。実習で見つけた問いを、試作や実験、記録、発表へつなげます。</p>
+        <p>正解を教わって終わるのではなく、条件を整理し、結果を振り返り、次の方法を考える。その経験は、進学後の研究や仕事の改善にもつながります。</p>
+      </div>
+      <div class="notice">
+        <p class="eyebrow">N-E.X.T.</p>
+        <h2>これから整備・開発を進める計画</h2>
+        <p>農芸高校は、国のN-E.X.T.ハイスクール構想に基づく改革先導拠点として採択されました。大阪府は、植物工場等によるスマート農業実習や、工業・商業・農業系高校が協働する学習、高付加価値食品の生産から販売までを学ぶプログラムの開発・実施を掲げています。</p>
+        <p><strong>これらは採択後に整備・プログラム開発を進める計画です。すべてが導入済みという意味ではありません。</strong></p>
+        <SourceNote href="https://www.pref.osaka.lg.jp/o180030/koto_kaikaku/kokokaikaku.html" label="大阪府「高等学校等教育改革促進事業」" verifiedAt="2026-08-01" asOf="2026-06-30採択結果公表" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap button-row">
+      <a class="button button--secondary" href={url('/departments/')}>3学科を比較する</a>
+      <a class="button button--secondary" href={url('/career/')}>学びの先の進路を見る</a>
+    </div>
+  </section>
+
+  <CtaBand title="実習は、見て触れてこそわかる。" text="公式の体験入学で、学科ごとの実習内容と学び方を確認してください。" />
+</BaseLayout>

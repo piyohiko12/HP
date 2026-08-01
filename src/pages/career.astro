@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import SourceNote from '../components/SourceNote.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { datedFacts } from '../data/site';
+
+const careerFacts = datedFacts.filter((fact) => ['授業の構成', '卒業後の進学', '卒業後の就職', '国公立大学への進学'].includes(fact.label));
+---
+
+<BaseLayout title="進路・資格" description="大阪府立農芸高等学校の進学・就職の傾向、2025年度の国公立大学進学実績、資格への挑戦を出典付きで紹介します。">
+  <PageHero eyebrow="Career" title="専門を学ぶことは、未来を狭めることではない。" lead="農学・食品・動物分野をさらに深める進学。実習で培った責任感や技術を生かす就職。学びを自分の進路へつなげます。" />
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading title="進路を数字で見る" lead="以下は学校公式ページの記載を整理したものです。年度・集計範囲を確認してご覧ください。" />
+      <dl class="facts">
+        {careerFacts.map((fact) => (
+          <div class="fact">
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+            <p>{fact.detail}</p>
+            <small>基準：{fact.asOf}</small>
+          </div>
+        ))}
+      </dl>
+      <SourceNote href="https://osaka-nougei.ed.jp/academic/achievement/" label="大阪府立農芸高等学校「進路実績」" verifiedAt="2026-08-01" asOf="ページ記載の直近傾向・2025年度実績" />
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap content-grid">
+      <article class="card">
+        <p class="eyebrow">Further study</p>
+        <h2>専門を深める進学</h2>
+        <p>農学、生命科学、食品、栄養、動物、環境など、実習で見つけた関心を大学・短大・専門学校・農業大学校で深める道があります。専門外の学部へ進む例も公式ページに掲載されています。</p>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Employment</p>
+        <h2>経験を生かす就職</h2>
+        <p>農業、食品、造園、動物、製造など、専門とつながる企業だけでなく、幅広い就職先が紹介されています。公務員合格実績も公式ページで確認できます。</p>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Career guidance</p>
+        <h2>学びを言葉にする</h2>
+        <p>課題研究、資格、販売や地域連携の経験は、自分が何を考え、どう動いたかを伝える材料になります。志望先に合わせ、普通科目と専門科目の両方を積み重ねます。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHeading eyebrow="Qualifications" title="資格・検定は、学びを確かめる節目" />
+      <div class="card-grid">
+        <article class="card">
+          <h3>3学科共通の挑戦例</h3>
+          <p>日本農業技術検定、ビジネス文書実務検定、小型車両系建設機械や小型フォークリフトなどの講習。</p>
+        </article>
+        <article class="card">
+          <h3>学科別の挑戦例</h3>
+          <p>フラワー装飾技能士・造園技能士、菓子検定・料理検定、愛玩動物飼養管理士、危険物取扱者など。</p>
+        </article>
+      </div>
+      <p class="notice">受験できる資格・検定、対象学年、選択条件、費用は年度により変わります。「取得できる」とは限らないため、学校説明会で最新情報を確認してください。</p>
+      <SourceNote href="https://osaka-nougei.ed.jp/educational/feature2025/" label="大阪府立農芸高等学校「農芸高校 6つの魅力」" verifiedAt="2026-08-01" />
+    </div>
+  </section>
+
+  <CtaBand title="進路は、入学後に広げていける。" text="具体的な進学先・就職先と最新の指導体制は、公式サイトと学校説明会で確認してください。" />
+</BaseLayout>

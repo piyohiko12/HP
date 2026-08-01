@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { official, url } from '../data/site';
+---
+
+<BaseLayout title="ページが見つかりません" description="指定されたページは見つかりませんでした。" noIndex>
+  <PageHero eyebrow="404" title="このページは、見つかりませんでした。" lead="URLが変わったか、入力が正しくない可能性があります。トップページまたは公式サイトからお探しください。" />
+  <section class="section">
+    <div class="wrap button-row">
+      <a class="button" href={url('/')}>PRサイトのトップへ</a>
+      <a class="button button--secondary" href={official.home} target="_blank" rel="noopener noreferrer">大阪府立農芸高等学校 公式サイトへ</a>
+    </div>
+  </section>
+</BaseLayout>

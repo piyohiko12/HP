@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import SourceNote from '../components/SourceNote.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { official } from '../data/site';
+---
+
+<BaseLayout title="アクセス" description="大阪府立農芸高等学校の所在地と、初芝駅・河内松原駅からの公共交通によるアクセスを紹介します。">
+  <PageHero eyebrow="Access" title="通える距離を、実際の時間帯で確かめる。" lead="大阪府立農芸高等学校は、堺市美原区北余部にあります。来校時は公式案内に従い、公共交通機関をご利用ください。" />
+
+  <section class="section">
+    <div class="wrap content-grid">
+      <article class="card">
+        <p class="eyebrow">Address</p>
+        <h2>所在地</h2>
+        <address>
+          〒587-0051<br />
+          大阪府堺市美原区北余部595-1<br />
+          電話：<a href="tel:0723610581">072‑361‑0581</a>
+        </address>
+        <a class="button button--secondary" href={official.map} target="_blank" rel="noopener noreferrer">外部地図で場所を確認</a>
+      </article>
+      <article class="card">
+        <p class="eyebrow">From Hatsushiba</p>
+        <h2>南海高野線 初芝駅から</h2>
+        <p>南海バス「平尾」行きに乗車し、「農芸高校前」下車。公式案内ではバス所要時間は約10分、停留所から東へ100mとされています。</p>
+      </article>
+      <article class="card">
+        <p class="eyebrow">From Kawachi-Matsubara</p>
+        <h2>近鉄南大阪線 河内松原駅から</h2>
+        <p>近鉄バス「余部」行きに乗車し、「余部」下車。公式案内ではバス所要時間は約25分、停留所から西へ100mとされています。</p>
+      </article>
+    </div>
+    <div class="wrap">
+      <SourceNote href={official.openSchool} label="大阪府立農芸高等学校「体験入学・説明会・農芸祭」内の交通案内" verifiedAt="2026-08-01" asOf="公式掲載の概算所要時間" />
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap prose">
+      <SectionHeading title="体験入学の日だけでなく、平日の通学を想像する" />
+      <ul>
+        <li>登校時間帯と、放課後の実習・部活動後のバス時刻を調べる。</li>
+        <li>乗り換え、待ち時間、自宅から駅までを含めて所要時間を測る。</li>
+        <li>定期券等の費用、雨天・遅延時の代替経路を確認する。</li>
+        <li>行事当日は臨時案内や入場方法がないか、公式ページを再確認する。</li>
+      </ul>
+      <p class="notice">バス時刻・運賃・停留所は変更される場合があります。交通事業者の最新案内をご確認ください。学校説明会では、自家用車での来校を控え、公共交通を利用するよう案内されています。</p>
+    </div>
+  </section>
+
+  <CtaBand title="一度、通学する時間帯で歩いてみる。" text="日々の通学と実習後の帰宅を具体的に想像してから、学校選びを進めましょう。" />
+</BaseLayout>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /HP/
+
+Sitemap: https://piyohiko12.github.io/HP/sitemap-index.xml

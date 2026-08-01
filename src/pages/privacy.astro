@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+---
+
+<BaseLayout title="プライバシー" description="非公式PRサイトにおける個人情報、Cookie、アクセス解析、外部リンクの取り扱いです。">
+  <PageHero eyebrow="Privacy" title="個人情報を集めない、シンプルなサイトです。" lead="このサイトには、申込フォーム、問い合わせフォーム、アクセス解析、広告配信を設置していません。" />
+
+  <section class="section">
+    <div class="wrap prose">
+      <SectionHeading title="このサイトが収集しない情報" />
+      <p>本サイトは静的な情報サイトです。氏名、住所、電話番号、メールアドレス等を入力・送信する機能はありません。サイト独自のCookie、アクセス解析タグ、広告タグ、SNS・地図の埋め込みも使用しません。</p>
+
+      <h2>外部サイトへの移動</h2>
+      <p>体験入学の申込、問い合わせ、地図、公式SNS等は外部サイトへのリンクで案内します。移動先では、各運営者のプライバシーポリシーとCookie等の取り扱いが適用されます。</p>
+
+      <h2>ホスティング</h2>
+      <p>本サイトはGitHub Pagesで配信します。配信基盤の運用上のログ等については、GitHubのプライバシーに関する文書が適用されます。本サイトの制作者が独自に閲覧履歴を分析する仕組みは設置していません。</p>
+
+      <h2>学校への申込・問い合わせ</h2>
+      <p>本サイトでは申込や問い合わせを受け付けません。大阪府立農芸高等学校の公式サイトから、公式に指定された方法をご利用ください。</p>
+
+      <h2>方針の更新</h2>
+      <p>機能や配信方法を変更した場合は、このページの内容を更新します。最終確認日：2026年8月1日。</p>
+    </div>
+  </section>
+</BaseLayout>

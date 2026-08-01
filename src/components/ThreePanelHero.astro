@@ -1,0 +1,46 @@
+---
+import { url } from "../data/site";
+
+interface HeroPanel {
+  label: string;
+  title: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  href?: string;
+}
+
+interface Props {
+  panels: readonly [HeroPanel, HeroPanel, HeroPanel];
+}
+
+const { panels } = Astro.props;
+const resolveHref = (href: string) => /^https?:\/\//.test(href) ? href : url(href);
+---
+
+<div class="hero-panels">
+  {panels.map((panel, index) => (
+    <article class={`hero-panel hero-panel--${index + 1}`}>
+      {panel.imageSrc && (
+        <picture>
+          {panel.imageSrc.endsWith(".webp") && (
+            <source srcset={url(panel.imageSrc.replace(".webp", ".avif"))} type="image/avif" />
+          )}
+          <img
+            src={url(panel.imageSrc)}
+            alt={panel.imageAlt ?? ""}
+            width="640"
+            height="760"
+            loading={index === 0 ? "eager" : "lazy"}
+            fetchpriority={index === 0 ? "high" : "auto"}
+            decoding="async"
+          />
+        </picture>
+      )}
+      <div class="hero-panel__overlay">
+        <p>{panel.label}</p>
+        <h2>{panel.title}</h2>
+        {panel.href && <a href={resolveHref(panel.href)}><span>詳しく見る</span><span aria-hidden="true">→</span></a>}
+      </div>
+    </article>
+  ))}
+</div>
